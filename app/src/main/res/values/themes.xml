@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NeuraSegTV" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="colorAccent">@color/orange</item>
+        <item name="android:textColorPrimary">@color/text</item>
+    </style>
+
+    <style name="Theme.NeuraSegTV.Player" parent="Theme.NeuraSegTV">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

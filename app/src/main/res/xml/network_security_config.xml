@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Libera HTTP puro (sem TLS), necessário porque o instalador
+    Docker do NeuraSeg não sobe com HTTPS por padrão (instalação local,
+    sem domínio/certificado). O endereço do servidor é configurado por
+    quem instala a TV, então confiamos nessa entrada manual. -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

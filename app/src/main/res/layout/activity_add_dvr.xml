@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="40dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="NeuraSeg Lite"
+        android:textColor="@color/orange"
+        android:textSize="34sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="20dp"
+        android:text="Conectar direto num DVR (sem precisar de servidor)"
+        android:textColor="@color/muted" />
+
+    <Button
+        android:id="@+id/btnBuscar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/button_bg"
+        android:paddingStart="28dp"
+        android:paddingEnd="28dp"
+        android:text="Procurar DVR na rede"
+        android:textAllCaps="false"
+        android:textColor="@color/text" />
+
+    <TextView
+        android:id="@+id/textBusca"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text=""
+        android:textColor="@color/muted"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/listaEncontrados"
+        android:layout_width="520dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="vertical" />
+
+    <View
+        android:layout_width="520dp"
+        android:layout_height="1dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="20dp"
+        android:background="@color/line" />
+
+    <TextView
+        android:layout_width="520dp"
+        android:layout_height="wrap_content"
+        android:gravity="start"
+        android:text="Ou preencha direto:"
+        android:textColor="@color/muted" />
+
+    <EditText
+        android:id="@+id/editNome"
+        android:layout_width="520dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/item_focus_bg"
+        android:hint="Apelido (ex: DVR Recepção)"
+        android:padding="14dp"
+        android:singleLine="true"
+        android:textColor="@color/text"
+        android:textColorHint="@color/muted" />
+
+    <EditText
+        android:id="@+id/editHost"
+        android:layout_width="520dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/item_focus_bg"
+        android:hint="IP do DVR (ex: 192.168.1.100)"
+        android:padding="14dp"
+        android:singleLine="true"
+        android:textColor="@color/text"
+        android:textColorHint="@color/muted" />
+
+    <EditText
+        android:id="@+id/editPorta"
+        android:layout_width="520dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/item_focus_bg"
+        android:hint="Porta RTSP (padrão 554)"
+        android:inputType="number"
+        android:padding="14dp"
+        android:singleLine="true"
+        android:textColor="@color/text"
+        android:textColorHint="@color/muted" />
+
+    <EditText
+        android:id="@+id/editUsuario"
+        android:layout_width="520dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/item_focus_bg"
+        android:hint="Usuário"
+        android:padding="14dp"
+        android:singleLine="true"
+        android:textColor="@color/text"
+        android:textColorHint="@color/muted" />
+
+    <EditText
+        android:id="@+id/editSenha"
+        android:layout_width="520dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/item_focus_bg"
+        android:hint="Senha"
+        android:inputType="textPassword"
+        android:padding="14dp"
+        android:singleLine="true"
+        android:textColor="@color/text"
+        android:textColorHint="@color/muted" />
+
+    <EditText
+        android:id="@+id/editCanais"
+        android:layout_width="520dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/item_focus_bg"
+        android:hint="Quantidade de canais (ex: 16)"
+        android:inputType="number"
+        android:padding="14dp"
+        android:singleLine="true"
+        android:textColor="@color/text"
+        android:textColorHint="@color/muted" />
+
+    <TextView
+        android:id="@+id/textErro"
+        android:layout_width="520dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text=""
+        android:textColor="@color/red"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/btnSalvar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/button_bg"
+        android:paddingStart="32dp"
+        android:paddingEnd="32dp"
+        android:text="Salvar DVR"
+        android:textAllCaps="false"
+        android:textColor="@color/text"
+        android:textStyle="bold" />
+
+</LinearLayout>
+</ScrollView>
