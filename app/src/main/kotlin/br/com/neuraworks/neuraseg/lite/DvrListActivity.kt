@@ -17,12 +17,6 @@ private sealed class ItemLista {
     data class CanalItem(val dvr: DvrLocal, val canal: Int) : ItemLista()
 }
 
-// Aparelhos fracos (Fire TV Stick e afins) só aguentam decodificar uns
-// poucos vídeos H.264 ao mesmo tempo de verdade -- acima disso trava/
-// reinicia o aparelho inteiro, não só o app. 4 (grade 2x2) é bem mais
-// seguro que 9.
-private const val MAX_MOSAICO = 4
-
 class DvrListActivity : AppCompatActivity() {
 
     private var modoSelecao = false
@@ -40,6 +34,11 @@ class DvrListActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (LicencaStore.estaBloqueada(this)) {
+            startActivity(Intent(this, BloqueadaActivity::class.java))
+            finish()
+            return
+        }
         carregar() // pode ter voltado de "Adicionar DVR" com um novo
     }
 
@@ -111,7 +110,7 @@ class DvrListActivity : AppCompatActivity() {
         if (selecionados.contains(par)) {
             selecionados.remove(par)
         } else {
-            if (selecionados.size >= MAX_MOSAICO) return
+            if (selecionados.size >= LicencaStore.getMaxCanais(this)) return
             selecionados.add(par)
         }
         adapter.notifyDataSetChanged()

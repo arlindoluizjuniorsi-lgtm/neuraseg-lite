@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="40dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="NeuraSeg Lite"
+        android:textColor="@color/orange"
+        android:textSize="34sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="24dp"
+        android:text="Digite a chave de ativação dessa TV"
+        android:textColor="@color/muted" />
+
+    <EditText
+        android:id="@+id/editChave"
+        android:layout_width="520dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/item_focus_bg"
+        android:hint="Ex: NSLT-AAAA-BBBB-CCCC-DDDD"
+        android:inputType="textCapCharacters"
+        android:padding="14dp"
+        android:singleLine="true"
+        android:textColor="@color/text"
+        android:textColorHint="@color/muted" />
+
+    <TextView
+        android:id="@+id/textErro"
+        android:layout_width="520dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text=""
+        android:textColor="@color/red"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/btnAtivar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/button_bg"
+        android:paddingStart="32dp"
+        android:paddingEnd="32dp"
+        android:text="Ativar"
+        android:textAllCaps="false"
+        android:textColor="@color/text"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="520dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Sem chave ainda? Fale com quem vendeu o app pra você."
+        android:textColor="@color/muted"
+        android:textSize="13sp" />
+
+</LinearLayout>
+</ScrollView>

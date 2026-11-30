@@ -1,6 +1,7 @@
 package br.com.neuraworks.neuraseg.lite
 
 import android.os.Bundle
+import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.widget.GridLayout
 import android.widget.TextView
@@ -11,6 +12,7 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.rtsp.RtspMediaSource
+import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import kotlin.math.ceil
 import kotlin.math.sqrt
@@ -26,10 +28,19 @@ private const val INTERVALO_ENTRE_PLAYERS_MS = 700L
 class MosaicPlaybackActivity : AppCompatActivity() {
 
     private val players = mutableListOf<ExoPlayer>()
+    private val playerViews = mutableListOf<PlayerView>()
+    private lateinit var textAjuste: TextView
+
+    private val modosImagem = listOf(
+        AspectRatioFrameLayout.RESIZE_MODE_ZOOM to "Zoom (preenche igual em todas)",
+        AspectRatioFrameLayout.RESIZE_MODE_FIT to "Ajustar à tela",
+        AspectRatioFrameLayout.RESIZE_MODE_FILL to "Preencher a tela",
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_mosaic)
+        textAjuste = findViewById(R.id.textAjuste)
 
         val urls = intent.getStringArrayExtra("urls")
         val rotulos = intent.getStringArrayExtra("rotulos")
@@ -44,6 +55,9 @@ class MosaicPlaybackActivity : AppCompatActivity() {
         val linhas = ceil(n.toDouble() / colunas).toInt().coerceAtLeast(1)
         grid.columnCount = colunas
         grid.rowCount = linhas
+
+        val resizeModeSalvo = Prefs.getResizeMode(this)
+        aplicarBrilhoSalvo()
 
         val inflater = LayoutInflater.from(this)
         val celulas = mutableListOf<Pair<PlayerView, TextView>>()
@@ -60,6 +74,8 @@ class MosaicPlaybackActivity : AppCompatActivity() {
             grid.addView(celula)
 
             val playerView = celula.findViewById<PlayerView>(R.id.playerView)
+            playerView.resizeMode = resizeModeSalvo
+            playerViews.add(playerView)
             val textRotulo = celula.findViewById<TextView>(R.id.textRotulo)
             textRotulo.text = rotulos?.getOrNull(i) ?: "Canal ${i + 1}"
             celulas.add(playerView to textRotulo)
@@ -97,6 +113,57 @@ class MosaicPlaybackActivity : AppCompatActivity() {
             }
         }
     }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.action == KeyEvent.ACTION_DOWN) {
+            when (event.keyCode) {
+                KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> { alternarModoImagem(); return true }
+                KeyEvent.KEYCODE_DPAD_UP -> { ajustarBrilho(+0.1f); return true }
+                KeyEvent.KEYCODE_DPAD_DOWN -> { ajustarBrilho(-0.1f); return true }
+            }
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
+    // Ajuste de imagem e brilho valem pro mosaico inteiro de uma vez (não
+    // dá pra ajustar célula por célula com um controle remoto comum).
+    private fun alternarModoImagem() {
+        if (playerViews.isEmpty()) return
+        val atual = playerViews.first().resizeMode
+        val indiceAtual = modosImagem.indexOfFirst { it.first == atual }
+        val proximo = modosImagem[(indiceAtual + 1) % modosImagem.size]
+        playerViews.forEach { it.resizeMode = proximo.first }
+        Prefs.setResizeMode(this, proximo.first)
+        mostrarAjuste(proximo.second)
+    }
+
+    private fun aplicarBrilhoSalvo() {
+        val salvo = Prefs.getBrilho(this)
+        if (salvo >= 0f) {
+            val params = window.attributes
+            params.screenBrightness = salvo
+            window.attributes = params
+        }
+    }
+
+    private fun ajustarBrilho(delta: Float) {
+        val atual = window.attributes.screenBrightness.let { if (it < 0f) 0.5f else it }
+        val novo = (atual + delta).coerceIn(0.1f, 1.0f)
+        val params = window.attributes
+        params.screenBrightness = novo
+        window.attributes = params
+        Prefs.setBrilho(this, novo)
+        mostrarAjuste("Brilho: ${(novo * 100).toInt()}%")
+    }
+
+    private fun mostrarAjuste(texto: String) {
+        textAjuste.text = texto
+        textAjuste.visibility = TextView.VISIBLE
+        textAjuste.removeCallbacks(ocultarAjuste)
+        textAjuste.postDelayed(ocultarAjuste, 2000)
+    }
+
+    private val ocultarAjuste = Runnable { textAjuste.visibility = TextView.GONE }
 
     override fun onDestroy() {
         players.forEach { it.release() }
