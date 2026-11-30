@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
-    android:gravity="center"
+    android:background="@color/bg">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
     android:orientation="vertical"
     android:padding="40dp">
 
@@ -21,21 +25,102 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:gravity="center"
-        android:text="A licença dessa TV está bloqueada por pendência. Fale com quem vendeu o app pra regularizar."
+        android:text="A licença dessa TV está com pendência. Pague pelo celular abaixo pra liberar na hora, ou fale com quem vendeu o app."
         android:textColor="@color/muted" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnPagarMp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/button_bg"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:text="Pagar (Mercado Pago)"
+            android:textAllCaps="false"
+            android:textColor="@color/text" />
+
+        <Button
+            android:id="@+id/btnPagarInfinity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/button_bg"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:text="Pagar (InfinitePay)"
+            android:textAllCaps="false"
+            android:textColor="@color/text" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/painelQr"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/item_focus_bg"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/textValor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:text=""
+            android:textColor="@color/orange"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/imgQr"
+            android:layout_width="260dp"
+            android:layout_height="260dp"
+            android:background="#ffffff"
+            android:contentDescription="@null"
+            android:padding="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Aponte a câmera do celular pro QR acima e conclua o pagamento lá."
+            android:textColor="@color/muted"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/textErroPagamento"
+        android:layout_width="520dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:gravity="center"
+        android:text=""
+        android:textColor="@color/red"
+        android:visibility="gone" />
 
     <Button
         android:id="@+id/btnTentarDeNovo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="20dp"
         android:background="@drawable/button_bg"
         android:paddingStart="28dp"
         android:paddingEnd="28dp"
-        android:text="Tentar de novo"
+        android:text="Já paguei -- verificar de novo"
         android:textAllCaps="false"
         android:textColor="@color/text" />
 
     <include layout="@layout/view_rodape_creditos" />
 
 </LinearLayout>
+</ScrollView>
