@@ -7,6 +7,8 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.rtsp.RtspMediaSource
 import androidx.media3.ui.PlayerView
@@ -78,6 +80,11 @@ class MosaicPlaybackActivity : AppCompatActivity() {
                         .createMediaSource(MediaItem.fromUri(urls[i]))
                     val exoPlayer = ExoPlayer.Builder(this@MosaicPlaybackActivity).build()
                     exoPlayer.volume = 0f
+                    exoPlayer.addListener(object : Player.Listener {
+                        override fun onPlayerError(error: PlaybackException) {
+                            textRotulo.text = "${rotulos?.getOrNull(i) ?: "Canal ${i + 1}"}\n${descreverErro(error)}"
+                        }
+                    })
                     players.add(exoPlayer)
                     playerView.player = exoPlayer
                     exoPlayer.setMediaSource(mediaSource)

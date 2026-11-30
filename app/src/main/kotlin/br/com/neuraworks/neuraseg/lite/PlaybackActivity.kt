@@ -64,7 +64,7 @@ class PlaybackActivity : AppCompatActivity() {
             }
 
             override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
-                textMsg.text = "Erro no stream: ${error.message}\nConfira IP/usuário/senha e tente de novo."
+                textMsg.text = "Erro no stream:\n${descreverErro(error)}"
                 textMsg.visibility = TextView.VISIBLE
             }
         })
