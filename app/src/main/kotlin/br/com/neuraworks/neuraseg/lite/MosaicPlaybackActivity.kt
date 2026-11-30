@@ -3,6 +3,7 @@ package br.com.neuraworks.neuraseg.lite
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.LayoutInflater
+import android.view.WindowManager
 import android.widget.GridLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -40,6 +41,9 @@ class MosaicPlaybackActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_mosaic)
+        // Tá vendo câmeras ao vivo -- não pode a TV entrar em descanso
+        // sozinha achando que ninguém tá "usando" o app.
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         textAjuste = findViewById(R.id.textAjuste)
 
         val urls = intent.getStringArrayExtra("urls")

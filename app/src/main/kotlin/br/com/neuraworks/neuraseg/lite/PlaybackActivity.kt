@@ -2,6 +2,7 @@ package br.com.neuraworks.neuraseg.lite
 
 import android.os.Bundle
 import android.view.KeyEvent
+import android.view.WindowManager
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.media3.common.MediaItem
@@ -26,6 +27,9 @@ class PlaybackActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_playback)
+        // Tá vendo câmera ao vivo -- não pode a TV entrar em descanso
+        // sozinha achando que ninguém tá "usando" o app.
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
         val urlRtsp = intent.getStringExtra("urlRtsp")
         val titulo = intent.getStringExtra("titulo") ?: ""
