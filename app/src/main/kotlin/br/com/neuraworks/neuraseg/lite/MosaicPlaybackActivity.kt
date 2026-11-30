@@ -69,13 +69,12 @@ class MosaicPlaybackActivity : AppCompatActivity() {
             for (i in 0 until n) {
                 val (playerView, textRotulo) = celulas[i]
                 try {
-                    // Sem forçar TCP aqui (diferente do player de 1 canal só):
-                    // várias conexões RTSP-sobre-TCP ao MESMO DVR concorrem
-                    // pela mesma pilha TCP dele; UDP (padrão do ExoPlayer
-                    // quando não força nada) tende a pesar menos no DVR com
-                    // várias câmeras abertas ao mesmo tempo, e aqui é sempre
-                    // rede local (sem NAT no meio pra UDP se perder).
+                    // Voltou a forçar TCP (testado: sem isso, o DVR do
+                    // usuário nem conecta -- UDP não funciona nesse ambiente).
+                    // O problema do mosaico não era o transporte, então fica
+                    // igual o player de 1 canal, que já funcionava.
                     val mediaSource = RtspMediaSource.Factory()
+                        .setForceUseRtpTcp(true)
                         .createMediaSource(MediaItem.fromUri(urls[i]))
                     val exoPlayer = ExoPlayer.Builder(this@MosaicPlaybackActivity).build()
                     exoPlayer.volume = 0f
