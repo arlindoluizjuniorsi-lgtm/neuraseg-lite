@@ -12,14 +12,12 @@
         android:gravity="center_vertical"
         android:padding="24dp">
 
-        <TextView
+        <FrameLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="NeuraSeg Lite"
-            android:textColor="@color/orange"
-            android:textSize="26sp"
-            android:textStyle="bold" />
+            android:layout_weight="1">
+            <include layout="@layout/view_cabecalho" />
+        </FrameLayout>
 
         <Button
             android:id="@+id/btnSelecionar"
@@ -78,5 +76,7 @@
         android:paddingStart="24dp"
         android:paddingEnd="24dp"
         android:paddingBottom="24dp" />
+
+    <include layout="@layout/view_rodape_creditos" />
 
 </LinearLayout>

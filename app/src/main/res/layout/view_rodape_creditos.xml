@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:paddingTop="14dp"
+    android:paddingBottom="14dp">
+
+    <View
+        android:layout_width="64dp"
+        android:layout_height="1dp"
+        android:layout_marginBottom="10dp"
+        android:background="@color/line" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Criado por NeuraWorks Sistemas em parceria com Creative Tecnologia e Segurança Eletrônica"
+        android:textColor="@color/muted"
+        android:textSize="12sp"
+        android:gravity="center" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="(83) 9 8816-1245"
+        android:textColor="@color/orange"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

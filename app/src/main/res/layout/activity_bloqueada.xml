@@ -36,4 +36,6 @@
         android:textAllCaps="false"
         android:textColor="@color/text" />
 
+    <include layout="@layout/view_rodape_creditos" />
+
 </LinearLayout>

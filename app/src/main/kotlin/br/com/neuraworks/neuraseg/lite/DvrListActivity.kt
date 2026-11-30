@@ -180,7 +180,7 @@ private class ListaAdapter(
 
     private class CabecalhoViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         fun bind(dvr: DvrLocal, aoLongoPresso: (DvrLocal) -> Unit) {
-            (itemView as TextView).text = "${dvr.nome} (${dvr.host})"
+            itemView.findViewById<TextView>(R.id.textCabecalho).text = "${dvr.nome} (${dvr.host})"
             itemView.setOnLongClickListener { aoLongoPresso(dvr); true }
         }
     }
