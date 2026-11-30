@@ -5,12 +5,21 @@ import android.view.LayoutInflater
 import android.widget.GridLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import androidx.media3.common.MediaItem
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.rtsp.RtspMediaSource
 import androidx.media3.ui.PlayerView
 import kotlin.math.ceil
 import kotlin.math.sqrt
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+/** Intervalo entre o início de cada player -- abrir vários streams ao
+ * mesmo tempo (conexão RTSP + decodificador de vídeo) de uma só vez
+ * pode sobrecarregar aparelhos fracos (Fire TV Stick e afins) a ponto
+ * de travar/reiniciar o aparelho inteiro, não só o app. */
+private const val INTERVALO_ENTRE_PLAYERS_MS = 700L
 
 class MosaicPlaybackActivity : AppCompatActivity() {
 
@@ -35,6 +44,7 @@ class MosaicPlaybackActivity : AppCompatActivity() {
         grid.rowCount = linhas
 
         val inflater = LayoutInflater.from(this)
+        val celulas = mutableListOf<Pair<PlayerView, TextView>>()
 
         for (i in 0 until n) {
             val celula = inflater.inflate(R.layout.item_mosaic_cell, grid, false)
@@ -50,20 +60,29 @@ class MosaicPlaybackActivity : AppCompatActivity() {
             val playerView = celula.findViewById<PlayerView>(R.id.playerView)
             val textRotulo = celula.findViewById<TextView>(R.id.textRotulo)
             textRotulo.text = rotulos?.getOrNull(i) ?: "Canal ${i + 1}"
+            celulas.add(playerView to textRotulo)
+        }
 
-            try {
-                val mediaSource = RtspMediaSource.Factory()
-                    .setForceUseRtpTcp(true)
-                    .createMediaSource(MediaItem.fromUri(urls[i]))
-                val exoPlayer = ExoPlayer.Builder(this).build()
-                exoPlayer.volume = 0f
-                players.add(exoPlayer)
-                playerView.player = exoPlayer
-                exoPlayer.setMediaSource(mediaSource)
-                exoPlayer.prepare()
-                exoPlayer.playWhenReady = true
-            } catch (e: Exception) {
-                textRotulo.text = "${textRotulo.text} (falhou)"
+        // Monta a grade toda de uma vez (é só layout, barato), mas liga
+        // os players um de cada vez, com um respiro entre eles.
+        lifecycleScope.launch {
+            for (i in 0 until n) {
+                val (playerView, textRotulo) = celulas[i]
+                try {
+                    val mediaSource = RtspMediaSource.Factory()
+                        .setForceUseRtpTcp(true)
+                        .createMediaSource(MediaItem.fromUri(urls[i]))
+                    val exoPlayer = ExoPlayer.Builder(this@MosaicPlaybackActivity).build()
+                    exoPlayer.volume = 0f
+                    players.add(exoPlayer)
+                    playerView.player = exoPlayer
+                    exoPlayer.setMediaSource(mediaSource)
+                    exoPlayer.prepare()
+                    exoPlayer.playWhenReady = true
+                } catch (e: Exception) {
+                    textRotulo.text = "${textRotulo.text} (falhou)"
+                }
+                if (i < n - 1) delay(INTERVALO_ENTRE_PLAYERS_MS)
             }
         }
     }

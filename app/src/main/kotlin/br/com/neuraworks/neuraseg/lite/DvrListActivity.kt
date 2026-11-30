@@ -17,7 +17,11 @@ private sealed class ItemLista {
     data class CanalItem(val dvr: DvrLocal, val canal: Int) : ItemLista()
 }
 
-private const val MAX_MOSAICO = 9
+// Aparelhos fracos (Fire TV Stick e afins) só aguentam decodificar uns
+// poucos vídeos H.264 ao mesmo tempo de verdade -- acima disso trava/
+// reinicia o aparelho inteiro, não só o app. 4 (grade 2x2) é bem mais
+// seguro que 9.
+private const val MAX_MOSAICO = 4
 
 class DvrListActivity : AppCompatActivity() {
 
