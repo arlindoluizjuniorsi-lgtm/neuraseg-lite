@@ -38,7 +38,12 @@ object LicencaStore {
 
     fun precisaVerificar(context: Context): Boolean {
         val ultima = prefs(context).getLong(ULTIMA_VERIFICACAO_EM, 0L)
-        return System.currentTimeMillis() - ultima > 20 * 60 * 60 * 1000L // ~1x/dia, igual o NeuraSeg
+        // A abertura "fria" do app (MainActivity) sempre confere na hora,
+        // sem olhar esse intervalo -- isso aqui só evita ficar batendo no
+        // servidor toda vez que a tela de DVRs volta a ficar em primeiro
+        // plano (troca de app na TV, etc.), mas ainda reconfere rápido o
+        // bastante pra um bloqueio recente valer sem esperar o dia todo.
+        return System.currentTimeMillis() - ultima > 15 * 60 * 1000L // 15 min
     }
 
     fun salvarAtivacao(context: Context, chave: String, status: String, maxCanais: Int, empresaNome: String?) {
@@ -57,5 +62,19 @@ object LicencaStore {
             .putInt(MAX_CANAIS, maxCanais)
             .putLong(ULTIMA_VERIFICACAO_EM, System.currentTimeMillis())
             .apply()
+    }
+
+    /** Reconfere com o servidor só se já faz tempo da última vez
+     * (ver precisaVerificar) -- chamado toda vez que uma tela "principal"
+     * volta a ficar em primeiro plano, sem precisar reiniciar o app
+     * inteiro pra um bloqueio recente ser percebido. Offline, mantém o
+     * último estado salvo. */
+    suspend fun revalidarSeNecessario(context: Context) {
+        val chave = getChave(context) ?: return
+        if (!precisaVerificar(context)) return
+        try {
+            val resposta = ApiLicenca.verificar(chave, fingerprint(context))
+            salvarVerificacao(context, resposta.status, resposta.maxCanais)
+        } catch (e: Exception) { /* offline -- mantém o que já tinha em cache */ }
     }
 }

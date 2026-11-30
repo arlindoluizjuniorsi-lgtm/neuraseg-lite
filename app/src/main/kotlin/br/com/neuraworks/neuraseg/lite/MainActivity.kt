@@ -17,31 +17,30 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        if (LicencaStore.estaBloqueada(this)) {
-            startActivity(Intent(this, BloqueadaActivity::class.java))
-            finish()
-            return
-        }
+        // Abertura "fria" do app (reiniciou, foi reaberto depois de
+        // fechado) -- sempre confere de verdade com o servidor antes de
+        // decidir pra onde ir, pra um bloqueio recente já valer na hora.
+        // Sem internet no momento, cai pro último estado salvo (não
+        // trava o app por causa de rede).
+        lifecycleScope.launch {
+            try {
+                val resposta = ApiLicenca.verificar(chave, LicencaStore.fingerprint(this@MainActivity))
+                LicencaStore.salvarVerificacao(this@MainActivity, resposta.status, resposta.maxCanais)
+            } catch (e: Exception) { /* offline -- usa o último estado salvo */ }
 
-        // Reverifica em segundo plano, ~1x/dia -- se der bloqueada agora,
-        // só vale na PRÓXIMA abertura do app (não interrompe quem já tá
-        // vendo as câmeras). Sem internet no momento, só ignora e segue
-        // com o último estado salvo, igual o NeuraSeg do servidor faz.
-        if (LicencaStore.precisaVerificar(this)) {
-            lifecycleScope.launch {
-                try {
-                    val resposta = ApiLicenca.verificar(chave, LicencaStore.fingerprint(this@MainActivity))
-                    LicencaStore.salvarVerificacao(this@MainActivity, resposta.status, resposta.maxCanais)
-                } catch (e: Exception) { /* offline -- tenta de novo na próxima vez */ }
+            if (LicencaStore.estaBloqueada(this@MainActivity)) {
+                startActivity(Intent(this@MainActivity, BloqueadaActivity::class.java))
+                finish()
+                return@launch
             }
-        }
 
-        val proximaTela = if (DvrStore.listar(this).isEmpty()) {
-            Intent(this, AddDvrActivity::class.java)
-        } else {
-            Intent(this, DvrListActivity::class.java)
+            val proximaTela = if (DvrStore.listar(this@MainActivity).isEmpty()) {
+                Intent(this@MainActivity, AddDvrActivity::class.java)
+            } else {
+                Intent(this@MainActivity, DvrListActivity::class.java)
+            }
+            startActivity(proximaTela)
+            finish()
         }
-        startActivity(proximaTela)
-        finish()
     }
 }

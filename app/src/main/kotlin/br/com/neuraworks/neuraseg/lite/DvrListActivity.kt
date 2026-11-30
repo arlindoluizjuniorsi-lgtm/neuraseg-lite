@@ -9,8 +9,10 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import kotlinx.coroutines.launch
 
 private sealed class ItemLista {
     data class Cabecalho(val dvr: DvrLocal) : ItemLista()
@@ -40,6 +42,17 @@ class DvrListActivity : AppCompatActivity() {
             return
         }
         carregar() // pode ter voltado de "Adicionar DVR" com um novo
+
+        // Reconfere com o servidor (throttled, ver LicencaStore) toda vez
+        // que essa tela volta a ficar em primeiro plano -- sem precisar
+        // fechar e reabrir o app pra um bloqueio recente valer.
+        lifecycleScope.launch {
+            LicencaStore.revalidarSeNecessario(this@DvrListActivity)
+            if (LicencaStore.estaBloqueada(this@DvrListActivity)) {
+                startActivity(Intent(this@DvrListActivity, BloqueadaActivity::class.java))
+                finish()
+            }
+        }
     }
 
     private fun carregar() {
